@@ -1,0 +1,73 @@
+package fag;
+
+import java.util.Scanner;
+
+public class Principal {
+
+	public static void main(String[] args) {
+		
+		Scanner scanner = new Scanner (System.in);
+
+		double valor1 = 0;
+		double valor2 = 0;
+		double valor3 = 0;
+
+		
+		for(int i = 1; i <= 3; i++) {
+			
+			System.out.println("");
+			
+			System.out.println("Digite o nome do aluno:");
+			String nome = scanner.nextLine();
+			
+			System.out.println("Digite a primeira nota: ");
+			valor1 = scanner.nextDouble();
+			scanner.nextLine();
+			
+			System.out.println("Digite a segunda nota: ");
+			valor2 = scanner.nextDouble();
+			scanner.nextLine();
+	
+			System.out.println("Digite a terceira nota: ");
+			valor3 = scanner.nextDouble();
+			scanner.nextLine();
+			
+			double media = calcularMedia(valor1, valor2, valor3);
+			boolean aprovacao = calcularAprovacao(media);
+			exibirResultado(media, aprovacao, nome);
+			
+			
+		}
+		scanner.close();
+
+	}
+	
+	public static double calcularMedia(double valor1, double valor2, double valor3) {
+		double media = (valor1 + valor2 + valor3) / 3;
+		return media;
+	}
+	
+	public static boolean calcularAprovacao(double calcularMedia) {
+		if(calcularMedia >= 7 ) {
+		 return true;
+			
+		}
+		else{
+			return false;
+		}
+	}
+	
+	public static void exibirResultado(double media, boolean aprovacao, String nome) {
+		
+		System.out.println("O Aluno " +nome);
+		
+		System.out.println("a nedua é:" +media);
+		
+		if(aprovacao) {
+		System.out.println("Status: Aprovado");
+		}
+		else {
+			System.out.println("Status: Reprovado");
+		}
+	}
+}
